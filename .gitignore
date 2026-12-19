@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+.env*
+node_modules/
+
+# Interne, ne pas publier (dépôt public)
+CLAUDE.md
+reference/
+.claude/
