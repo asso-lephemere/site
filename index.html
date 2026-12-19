@@ -37,7 +37,7 @@
       <a href="#partenaires">Partenaires</a>
       <a href="#equipe">L'équipe</a>
       <a href="#contact">Contact</a>
-      <a class="btn btn--orange" href="#adherer">Adhérer</a>
+      <a class="btn btn--orange" href="#adherer">Nous soutenir</a>
     </nav>
   </div>
 </header>
@@ -49,25 +49,24 @@
   <span class="pill" aria-hidden="true"></span>
   <section class="wrap hero" aria-labelledby="titre">
     <div class="stack hero__main">
-      <p class="kicker">Soirées &amp; événements · Strasbourg</p>
+      <p class="kicker">Soirées &amp; événements · Alsace</p>
       <h1 id="titre" class="h1">Des moments qui ne durent qu'un soir.<br>Un impact qui reste.</h1>
       <p class="hand tagline">des nuits qui marquent.</p>
-      <p class="lead">Altoria Studio organise des soirées et des événements conviviaux à Strasbourg, au service de causes solidaires. Une organisation de l'association L'ÉPHÉMÈRE. [PHRASE D'OBJET DE L'ASSO À VALIDER]</p>
+      <p class="lead">Altoria Studio conçoit, organise et promeut des événements ouverts à tous, notamment aux étudiants, pour favoriser la convivialité, la créativité et le lien social : soirées, rencontres et animations, principalement en Alsace. Une organisation de l'association L'ÉPHÉMÈRE.</p>
       <div class="actions">
         <a class="btn btn--orange" href="#evenements">Voir les événements</a>
         <a class="btn btn--ghost" href="#partenaires">Devenir partenaire</a>
       </div>
     </div>
 
-    <!-- PROCHAIN ÉVÉNEMENT : remplacer les [ ] ; pour l'affiche, remplacer le <div class="ph"> par
-         <img src="assets/img/affiche.jpg" alt="Affiche de …" width="600" height="380">
-         et donner au bouton un href="https://…" + rel="noopener noreferrer" -->
+    <!-- PROCHAIN ÉVÉNEMENT : quand une date est annoncée, remplacer ce bloc par la carte complète
+         (affiche, nom, date, heure, lieu, bouton de réservation). Modèle dans l'historique git. -->
     <article class="card stack next" aria-labelledby="next-title">
       <p class="next__label">Prochain événement</p>
-      <div class="ph ph--poster">[AFFICHE DE LA SOIRÉE]</div>
-      <h2 id="next-title" class="next__title">[NOM DE LA SOIRÉE]</h2>
-      <p class="mono muted">[JJ/MM/AAAA] · [HEURE] · [LIEU]</p>
-      <a class="btn btn--cream">Réserver ma place [LIEN DE RÉSERVATION]</a>
+      <div class="ph ph--poster">bientôt annoncé</div>
+      <h2 id="next-title" class="next__title">La prochaine date arrive.</h2>
+      <p class="muted">Elle sera annoncée en premier sur nos réseaux.</p>
+      <a class="btn btn--cream" href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Suivre sur Instagram</a>
     </article>
   </section>
 </div>
@@ -77,7 +76,7 @@
   <div class="wrap section stack values-sec">
     <div class="stack intro">
       <h2 id="asso-title" class="h2">L'ÉPHÉMÈRE, c'était le début. <span class="hand">Altoria Studio, c'est la suite.</span></h2>
-      <p class="muted">Même équipe, même énergie, nouveau nom. Une soirée ne dure que quelques heures. Ce qu'on y crée, des rencontres, des souvenirs, de l'argent pour une cause, dure bien plus longtemps. [TEXTE À VALIDER]</p>
+      <p class="muted">Même équipe, même énergie, nouveau nom. Une soirée ne dure que quelques heures. Ce qu'on y crée, des rencontres, des souvenirs, de l'argent pour une cause, dure bien plus longtemps.</p>
     </div>
     <div class="grid grid--values">
       <div class="card stack value">
@@ -88,7 +87,7 @@
       <div class="card stack value">
         <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
         <h3>Solidarité</h3>
-        <p>Une partie des recettes soutient des causes choisies chaque année. [CAUSES SOUTENUES]</p>
+        <p>Des événements solidaires, en lien avec des associations locales.</p>
       </div>
       <div class="card stack value">
         <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
@@ -110,7 +109,7 @@
 <section id="evenements" class="wrap section stack events" aria-labelledby="events-title">
   <div class="section-head">
     <h2 id="events-title" class="h2">Événements <span class="hand">un soir, un univers.</span></h2>
-    <a>Tout l'agenda [LIEN AGENDA]</a>
+    <a href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Tout l'agenda sur Instagram</a>
   </div>
   <div class="grid grid--events">
 
@@ -132,15 +131,6 @@
       </div>
     </article>
 
-    <article class="card event">
-      <div class="ph">[PHOTO]</div>
-      <div class="stack event__body">
-        <span class="badge badge--asso">Vie de l'asso</span>
-        <h3>[ÉVÉNEMENT À VENIR]</h3>
-        <p class="mono">[DATE] · [LIEU]</p>
-      </div>
-    </article>
-
   </div>
 </section>
 
@@ -150,14 +140,12 @@
     <div class="stack partners__text">
       <h2 id="partners-title" class="h2">Ils nous font confiance</h2>
       <p class="muted">Commerces, entreprises et acteurs strasbourgeois : soutenir Altoria Studio, c'est gagner en visibilité auprès d'un public étudiant, tout en finançant des actions utiles.</p>
-      <!-- [PDF À FOURNIR] : déposer assets/dossier-partenaire.pdf puis ajouter href="assets/dossier-partenaire.pdf" download -->
-      <a class="btn btn--orange">Télécharger le dossier partenaire [PDF À FOURNIR]</a>
+      <!-- Dossier partenaire : quand le PDF existe, le déposer dans assets/ et remplacer ce lien par href="assets/dossier-partenaire.pdf" download -->
+      <a class="btn btn--orange" href="mailto:contact@l-ephemere.eu?subject=Dossier%20partenaire">Demander le dossier partenaire</a>
     </div>
     <ul class="logos" aria-label="Partenaires">
-      <li class="is-signed"><span>Café des Anges<small>[LOGO]</small></span></li>
-      <li>[PARTENAIRE]</li>
-      <li>[PARTENAIRE]</li>
-      <li class="is-free">votre logo ici</li>
+      <li class="is-signed">Café des Anges</li>
+      <li class="is-free"><a href="mailto:contact@l-ephemere.eu?subject=Devenir%20partenaire">votre logo ici</a></li>
     </ul>
   </div>
 </section>
@@ -167,14 +155,14 @@
   <div class="join">
     <div class="stack join__text">
       <h2 id="join-title">Rejoins l'aventure</h2>
-      <p>Adhère pour [AVANTAGES ADHÉRENTS].</p>
+      <p>Deviens bénévole, ou soutiens le fonctionnement de l'asso par un don.</p>
       <p class="hand">et parraine ton pote !</p>
     </div>
     <div class="stack join__actions">
-      <!-- [LIEN YAPLA] : ajouter href="https://…" rel="noopener noreferrer" -->
-      <a class="btn btn--night">Adhérer en ligne [LIEN YAPLA]</a>
+      <a class="btn btn--night" href="https://l-ephemere.s2.yapla.com/fr/campaign-17940" rel="noopener noreferrer">Faire un don</a>
       <a class="btn btn--line" href="mailto:contact@l-ephemere.eu?subject=Devenir%20b%C3%A9n%C3%A9vole">Devenir bénévole</a>
     </div>
+    <p class="join__note">Don sans contrepartie, versé à l'association via Yapla. L'ÉPHÉMÈRE est une association de droit local : le don n'ouvre pas droit à réduction d'impôt et aucun reçu fiscal n'est délivré.</p>
   </div>
 </section>
 
@@ -198,7 +186,7 @@
       <div class="stack footer__brand">
         <img src="assets/img/altoria-wordmark-creme.svg" alt="Altoria Studio" width="220" height="82">
         <p class="hand">des nuits qui marquent.</p>
-        <p>Une organisation de l'association L'ÉPHÉMÈRE<br>Association de droit local (Alsace) · [ADRESSE DU SIÈGE]</p>
+        <p>Une organisation de l'association L'ÉPHÉMÈRE<br>Association de droit local (Alsace) · Kaltenhouse (67)</p>
       </div>
       <div class="stack footer__col">
         <h2>Contact</h2>
@@ -206,10 +194,10 @@
       </div>
       <div class="stack footer__col">
         <h2>Réseaux</h2>
-        <!-- [URL] : ajouter href="https://…" rel="noopener noreferrer" sur chaque lien -->
-        <a>Instagram [URL]</a>
-        <a>LinkedIn [URL]</a>
-        <a>TikTok [URL]</a>
+        <a href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@altoria_events" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61596294458980" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.linkedin.com/company/altoria-studio" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
     <div class="footer__bottom">

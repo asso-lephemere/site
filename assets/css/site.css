@@ -201,3 +201,6 @@ svg{flex:none}
   .join{padding:36px 24px;border-radius:22px}
   .next{box-shadow:6px 6px 0 var(--orange)}
 }
+.join__note{flex:1 1 100%;font-size:13px;line-height:1.45;border-top:1px solid rgba(18,14,12,.25);padding-top:16px}
+.logos li.is-free a{color:inherit;text-decoration:none}
+.logos li.is-free a:hover{color:var(--sun)}
