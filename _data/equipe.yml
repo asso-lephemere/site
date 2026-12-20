@@ -1,0 +1,9 @@
+# Bureau : prénom et rôle. Photo seulement avec l'accord écrit de la personne.
+- prenom: Clément
+  role: Président
+- prenom: Lorenzo
+  role: Vice-président
+- prenom: Quentin
+  role: Secrétaire
+- prenom: Célestin
+  role: Trésorier

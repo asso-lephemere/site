@@ -1,0 +1,25 @@
+---
+title: Événements
+permalink: /evenements/
+description: "Les soirées étudiantes d'Altoria Studio (association L'ÉPHÉMÈRE) à Strasbourg : prochaines dates, soirées passées, lieux et affiches."
+---
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- assign tous = site.evenements | sort: "date" -%}
+{%- capture a_venir -%}{% for e in tous %}{% assign t = e.date | date: '%s' | plus: 0 %}{% if t >= now %}{% include carte-evenement.html e=e %}{% endif %}{% endfor %}{%- endcapture -%}
+{%- capture passees -%}{% for e in tous reversed %}{% assign t = e.date | date: '%s' | plus: 0 %}{% if t < now %}{% include carte-evenement.html e=e %}{% endif %}{% endfor %}{%- endcapture -%}
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <span>Événements</span></nav>
+  <p class="kicker">Altoria Studio · Strasbourg</p>
+  <h1 class="h2">Nos soirées <span class="hand">un soir, un univers.</span></h1>
+  <p class="lead">Chaque soirée Altoria Studio a son thème, son lieu et son nom. Les prochaines dates sont annoncées ici et en premier sur Instagram.</p>
+</div>
+<section class="wrap section stack events" aria-labelledby="avenir">
+  <h2 id="avenir" class="h3">À venir</h2>
+  {%- if a_venir != "" %}
+  <div class="grid grid--events">{{ a_venir }}</div>
+  {%- else %}
+  <p class="muted">Pas de date annoncée pour l'instant. Suis <a href="{{ site.data.general.reseaux[0].url }}" rel="noopener noreferrer">@altoria_events sur Instagram</a> pour être prévenu en premier.</p>
+  {%- endif %}
+  <h2 class="h3">Soirées passées</h2>
+  <div class="grid grid--events">{{ passees }}</div>
+</section>

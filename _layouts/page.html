@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <span>{{ page.title }}</span></nav>
+  <p class="kicker">{{ page.kicker | default: "Altoria Studio · L'ÉPHÉMÈRE" }}</p>
+  <h1 class="h2">{{ page.h1 | default: page.title }}{% if page.hand %} <span class="hand">{{ page.hand }}</span>{% endif %}</h1>
+  {%- if page.chapo %}<p class="lead">{{ page.chapo }}</p>{% endif %}
+</div>
+<div class="wrap page-body prose">
+{{ content }}
+</div>

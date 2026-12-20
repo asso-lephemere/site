@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+# Altoria Studio (association L'ÉPHÉMÈRE)
+
+> Altoria Studio est le nom d'usage de L'ÉPHÉMÈRE, une association de droit local d'Alsace-Moselle à but non lucratif, inscrite au registre des associations du {{ site.data.general.registre }} (n° {{ site.data.general.amalia }}, SIREN {{ site.data.general.siren }}). Elle conçoit et organise des soirées étudiantes, des rencontres et des animations ouvertes à tous, notamment aux étudiants, à Strasbourg et principalement en Alsace, seule ou avec des bars, des salles, des BDE et des écoles. L'ÉPHÉMÈRE et Altoria Studio désignent la même association : L'ÉPHÉMÈRE est le nom officiel (statuts, contrats, comptes), Altoria Studio le nom des soirées et des réseaux sociaux.
+
+Contact : {{ site.data.general.email }}. Instagram et TikTok : @altoria_events.
+
+## Pages principales
+
+- [Accueil]({{ site.url }}/) : présentation, prochaine soirée, soirées passées.
+- [Qui sommes-nous]({{ site.url }}/qui-sommes-nous/) : le lien entre L'ÉPHÉMÈRE et Altoria Studio, le but de l'association, l'équipe, la carte d'identité légale.
+- [Événements]({{ site.url }}/evenements/) : soirées à venir et passées.
+- [Partenaires]({{ site.url }}/partenaires/) : organiser une soirée étudiante avec l'association (bars, salles, BDE, écoles).
+- [Nous soutenir]({{ site.url }}/nous-soutenir/) : don en ligne via Yapla (sans contrepartie, sans reçu fiscal), bénévolat, adhésion.
+- [FAQ]({{ site.url }}/faq/) : questions fréquentes.
+- [Transparence]({{ site.url }}/transparence/) : documents publics de l'association.
+
+## Soirées
+{% assign tous = site.evenements | sort: "date" | reverse %}{% for e in tous %}
+- [{{ e.title }}]({{ e.url | absolute_url }}) : {{ e.date | date: '%d/%m/%Y' }}, {{ e.lieu }}, {{ e.ville | default: "Strasbourg" }}.{% endfor %}
+
+## Questions fréquentes
+{% for q in site.data.faq %}
+**{{ q.question }}** {{ q.reponse }}
+{% endfor %}

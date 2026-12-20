@@ -1,0 +1,227 @@
+# Configuration de l'admin Pages CMS (https://app.pagescms.org), ouverte par le lien « Me connecter » du site.
+# Chaque enregistrement dans l'admin crée un commit sur main : le site est republié 1 à 2 minutes plus tard.
+media:
+  - name: images
+    label: Images
+    input: assets/uploads/images
+    output: /assets/uploads/images
+    rename: safe
+    extensions: [jpg, jpeg, png, webp]
+  - name: documents
+    label: Documents
+    input: assets/uploads/documents
+    output: /assets/uploads/documents
+    rename: safe
+    extensions: [pdf]
+
+content:
+  - name: evenements
+    label: Soirées
+    type: collection
+    path: _evenements
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, lieu]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Nom de la soirée
+        type: string
+        required: true
+      - name: date
+        label: Date et heure de début
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss xx"
+      - name: heure
+        label: Heure affichée
+        description: "Texte libre, ex. « à partir de 23 h ». Laisser vide si l'heure n'est pas connue."
+        type: string
+      - name: lieu
+        label: Lieu
+        type: string
+        required: true
+      - name: adresse
+        label: Adresse du lieu
+        description: "Adresse publique de l'établissement, ex. « 5 rue Sainte-Catherine »."
+        type: string
+      - name: ville
+        label: Ville
+        type: string
+        default: Strasbourg
+      - name: avec
+        label: Co-organisé avec
+        description: "Facultatif, ex. « l'Amicale IUT LPS »."
+        type: string
+      - name: badge
+        label: Type
+        type: select
+        default: soiree
+        options:
+          values:
+            - { name: soiree, label: Soirée }
+            - { name: solidaire, label: Solidaire }
+            - { name: asso, label: "Vie de l'asso" }
+      - name: affiche
+        label: Affiche (format 4:5, 760 × 950 px)
+        description: "Retire les métadonnées avant d'envoyer une affiche exportée de Canva : elles contiennent ton nom et tes identifiants."
+        type: image
+        options:
+          media: images
+      - name: affiche_alt
+        label: Description de l'affiche (pour les malvoyants)
+        type: string
+        required: true
+      - name: description
+        label: Résumé pour Google (160 caractères max)
+        type: text
+        required: true
+        pattern:
+          regex: "^.{50,160}$"
+          message: "Entre 50 et 160 caractères."
+      - name: billetterie
+        label: Lien de la billetterie
+        description: "Le bouton « Réserver ma place » n'apparaît que si la soirée est à venir et que ce lien est rempli."
+        type: string
+      - name: body
+        label: Texte de la page
+        type: rich-text
+
+  - name: accueil
+    label: Page d'accueil
+    type: file
+    path: _data/accueil.yml
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre principal, type: string, required: true }
+      - { name: accroche, label: Phrase manuscrite, type: string }
+      - { name: presentation, label: Présentation, type: text }
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: page-qui-sommes-nous
+        label: Qui sommes-nous
+        type: file
+        path: qui-sommes-nous.md
+        format: yaml-frontmatter
+        fields: &champs_page
+          - { name: title, label: Titre (onglet et menu), type: string, required: true }
+          - { name: h1, label: Grand titre, type: string }
+          - { name: hand, label: Phrase manuscrite, type: string }
+          - { name: kicker, label: Surtitre, type: string }
+          - { name: chapo, label: Introduction, type: text }
+          - name: description
+            label: Résumé pour Google (160 caractères max)
+            type: text
+            pattern:
+              regex: "^.{50,160}$"
+              message: "Entre 50 et 160 caractères."
+          - { name: layout, type: string, hidden: true, default: page }
+          - { name: permalink, type: string, hidden: true }
+          - name: body
+            label: Contenu (Markdown)
+            description: "Ne modifie pas les lignes entre {% … %} ou {{ … }} : elles insèrent l'équipe, les partenaires ou les coordonnées."
+            type: code
+            options:
+              language: markdown
+      - name: page-partenaires
+        label: Partenaires
+        type: file
+        path: partenaires.md
+        format: yaml-frontmatter
+        fields: *champs_page
+      - name: page-nous-soutenir
+        label: Nous soutenir
+        type: file
+        path: nous-soutenir.md
+        format: yaml-frontmatter
+        fields: *champs_page
+      - name: page-mentions-legales
+        label: Mentions légales
+        type: file
+        path: mentions-legales.md
+        format: yaml-frontmatter
+        fields: *champs_page
+      - name: page-confidentialite
+        label: Confidentialité
+        type: file
+        path: confidentialite.md
+        format: yaml-frontmatter
+        fields: *champs_page
+
+  - name: partenaires
+    label: Partenaires
+    type: file
+    path: _data/partenaires.yml
+    list: true
+    fields:
+      - { name: nom, label: Nom, type: string, required: true }
+      - { name: type, label: Type, description: "Ex. Bar partenaire, Lieu d'accueil, BDE partenaire", type: string }
+      - { name: ville, label: Ville, type: string, default: Strasbourg }
+      - { name: url, label: Site internet, type: string }
+      - { name: logo, label: Logo, type: image, options: { media: images } }
+
+  - name: documents
+    label: Documents publics
+    type: file
+    path: _data/documents.yml
+    list: true
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: date, label: Date du document, type: date }
+      - { name: description, label: Description, type: text }
+      - name: fichier
+        label: Fichier PDF
+        description: "Uniquement des documents sans données personnelles (pas de signatures, ni de noms de membres ou de donateurs)."
+        type: file
+        required: true
+        options:
+          media: documents
+
+  - name: equipe
+    label: Équipe
+    type: file
+    path: _data/equipe.yml
+    list: true
+    fields:
+      - { name: prenom, label: Prénom, type: string, required: true }
+      - { name: role, label: Rôle, type: string, required: true }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: _data/faq.yml
+    list: true
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - { name: reponse, label: Réponse, type: text, required: true }
+
+  - name: general
+    label: Infos générales
+    type: file
+    path: _data/general.yml
+    fields:
+      - { name: email, label: E-mail de contact, type: string, required: true }
+      - { name: lien_don, label: Lien de la page de dons Yapla, type: string }
+      - { name: lieu_principal, label: Ville principale, type: string }
+      - { name: region, label: Région, type: string }
+      - { name: siege_ville, label: Ville du siège (affichée), type: string }
+      - { name: siege_cp, label: Code postal du siège, type: string }
+      - { name: siren, label: SIREN, type: string }
+      - { name: registre, label: Tribunal du registre, type: string }
+      - { name: amalia, label: N° AMALIA, type: string }
+      - name: reseaux
+        label: Réseaux sociaux
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Réseau, type: string }
+          - { name: url, label: Lien, type: string }

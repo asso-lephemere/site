@@ -1,0 +1,65 @@
+# Référencement : à chaque modification, construit le site comme GitHub Pages et vérifie titres, descriptions,
+# adresses canoniques, h1, données structurées, liens internes et ressources externes (outils/verifier-seo.mjs).
+# Après une mise en ligne, prévient Bing, DuckDuckGo, Ecosia, Qwant, Yandex… via IndexNow (gratuit, sans compte).
+# Chaque nuit, redemande une construction pour que les soirées passées basculent dans « Soirées passées ».
+name: Référencement
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    name: Contrôle SEO
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Construire le site (Jekyll 3.10, comme GitHub Pages)
+        run: |
+          gem install --no-document jekyll:3.10.0 jekyll-sitemap:1.4.0 kramdown-parser-gfm webrick
+          jekyll build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier les pages
+        run: node outils/verifier-seo.mjs
+
+  indexnow:
+    name: Prévenir les moteurs (IndexNow)
+    if: github.event_name == 'push'
+    needs: seo
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Attendre la publication par GitHub Pages
+        run: sleep 150
+      - name: Envoyer les adresses du plan du site
+        env:
+          CLE: d0b176888f794a849bc90edb6e98612a
+        run: |
+          URLS=$(curl -s https://l-ephemere.eu/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          echo "$(echo "$URLS" | jq length) adresses"
+          curl -s -o /dev/null -w 'IndexNow : %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"l-ephemere.eu\",\"key\":\"$CLE\",\"keyLocation\":\"https://l-ephemere.eu/$CLE.txt\",\"urlList\":$URLS}"
+
+  reconstruction:
+    name: Reconstruction quotidienne
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    continue-on-error: true
+    steps:
+      - name: Demander une nouvelle construction GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq .status

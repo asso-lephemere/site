@@ -1,0 +1,16 @@
+# Établissements et partenaires. "logo" est facultatif.
+- nom: Café des Anges
+  ville: Strasbourg
+  type: Bar partenaire
+  url: ""
+  logo: ""
+- nom: Reserve 1862
+  ville: Strasbourg
+  type: Lieu d'accueil
+  url: ""
+  logo: ""
+- nom: Amicale IUT LPS
+  ville: Strasbourg
+  type: BDE partenaire
+  url: ""
+  logo: ""

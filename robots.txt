@@ -1,4 +1,9 @@
+---
+layout: null
+sitemap: false
+---
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-Sitemap: https://l-ephemere.eu/sitemap.xml
+Sitemap: {{ site.url }}/sitemap.xml

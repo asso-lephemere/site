@@ -2,88 +2,72 @@
 
 Site vitrine de l'association L'ÉPHÉMÈRE (nom d'usage : Altoria Studio), en ligne sur **https://l-ephemere.eu**.
 
-Le site est fait de simples fichiers HTML et CSS, sans outil à installer. Il est hébergé gratuitement par GitHub Pages : chaque modification envoyée sur la branche `main` est en ligne une à deux minutes plus tard.
+Le site est construit avec Jekyll, que GitHub Pages fait tourner tout seul et gratuitement : il n'y a rien à installer pour publier. Chaque modification envoyée sur la branche `main` est en ligne une à deux minutes plus tard.
+
+## Modifier le site depuis l'admin
+
+En bas de chaque page, le lien **Me connecter** ouvre l'admin (Pages CMS). On s'y connecte avec son compte GitHub membre de l'organisation `asso-lephemere`.
+
+| Rubrique de l'admin | Ce qu'on y modifie |
+|---|---|
+| Soirées | Ajouter ou modifier une soirée : nom, date, lieu, affiche, texte, lien de billetterie |
+| Page d'accueil | Titre, phrase manuscrite et présentation du haut de l'accueil |
+| Pages | Qui sommes-nous, Partenaires, Nous soutenir, Mentions légales, Confidentialité |
+| Partenaires | La liste des lieux et partenaires, avec leur logo |
+| Documents publics | Les PDF affichés sur la page Transparence |
+| Équipe, FAQ, Infos générales | Le bureau, les questions fréquentes, l'e-mail, le lien de don, les réseaux |
+
+Chaque enregistrement publie le site automatiquement. Une soirée dont la date est passée bascule toute seule dans « Soirées passées » (le site est reconstruit chaque nuit).
+
+À savoir avant d'envoyer un fichier :
+
+- **Affiches** : format 4:5, 760 × 950 px. Une affiche exportée de Canva contient ton nom et tes identifiants Canva dans ses métadonnées : retire-les avant l'envoi.
+- **Documents** : uniquement des PDF sans données personnelles (pas de signatures manuscrites, pas de noms de membres ou de donateurs). Pas de procès-verbal complet.
+- **Pages** : dans le contenu Markdown, ne touche pas aux lignes entre `{% … %}` ou `{{ … }}`.
 
 ## Où se trouve quoi
 
-| Fichier | Contenu |
+| Fichier ou dossier | Contenu |
 |---|---|
-| `index.html` | La page d'accueil, avec toutes les sections |
-| `mentions-legales.html` | Mentions légales |
-| `confidentialite.html` | Politique de confidentialité |
-| `404.html` | Page affichée quand une adresse n'existe pas |
-| `assets/css/site.css` | Tout le style : couleurs, tailles, mise en page |
-| `assets/js/site.js` | Le menu sur téléphone, rien d'autre |
-| `assets/img/` | Logos, favicon et affiches |
-| `assets/fonts/` | Polices Inter et Permanent Marker, avec leurs licences |
+| `index.html` | La page d'accueil |
+| `qui-sommes-nous.md`, `partenaires.md`, `nous-soutenir.md` | Pages de contenu (Markdown) |
+| `evenements/`, `faq.html`, `transparence.html` | Liste des soirées, FAQ, documents publics |
+| `_evenements/` | Une fiche par soirée |
+| `_data/` | Textes et listes éditables : accueil, équipe, partenaires, FAQ, documents, infos générales |
+| `_layouts/`, `_includes/` | Gabarits communs : en-tête, pied de page, balises SEO, données structurées |
+| `assets/css/site.css` | Tout le style |
+| `assets/uploads/` | Images et documents envoyés depuis l'admin |
+| `llms.txt` | Résumé du site pour les IA (ChatGPT, Perplexity…) |
+| `.pages.yml` | Configuration de l'admin |
+| `outils/verifier-seo.mjs` | Contrôle SEO lancé à chaque publication |
 | `CNAME` | Le nom de domaine. À ne pas modifier ni supprimer. |
 
-## Modifier un texte
+## Référencement
 
-1. Ouvre `index.html` dans un éditeur de texte (TextEdit en mode texte brut, VS Code…).
-2. Cherche la phrase à changer avec Cmd+F.
-3. Remplace le texte entre les balises, sans toucher aux balises elles-mêmes (`<p>`, `<h2>`…).
-4. Enregistre, vérifie en local (voir plus bas), puis publie.
+- Chaque page a son titre, sa description, son adresse canonique et son image de partage.
+- Des données structurées décrivent l'association (avec ses deux noms, L'ÉPHÉMÈRE et Altoria Studio), chaque soirée et la FAQ.
+- Le plan du site (`sitemap.xml`) est généré automatiquement.
+- À chaque publication, le workflow `Référencement` vérifie les pages, puis prévient Bing et les moteurs associés via IndexNow.
 
-## Ajouter une soirée passée
+## Tester en local (facultatif)
 
-Dans `index.html`, cherche `ÉVÉNEMENTS`. Chaque soirée est un bloc `<article> … </article>`.
-
-1. Prépare l'affiche au format **4:5, en 760 × 950 px**, en JPG.
-2. Retire ses métadonnées avant de la publier : une affiche exportée de Canva contient ton nom et tes identifiants Canva.
-3. Dépose-la dans `assets/img/` avec un nom simple, sans accent ni espace (ex. `nom-soiree.jpg`).
-4. Copie un bloc existant et adapte-le :
-
-```html
-<article class="card event">
-  <img class="event__img" src="assets/img/nom-soiree.jpg" alt="Affiche de la soirée Nom de la soirée, date et lieu" width="760" height="950" loading="lazy">
-  <div class="stack event__body">
-    <span class="badge badge--soiree">Soirée</span>
-    <h3>Nom de la soirée</h3>
-    <p class="mono">JJ/MM/AAAA · Lieu</p>
-  </div>
-</article>
-```
-
-Badges disponibles : `badge--soiree` (orange), `badge--solidaire` (jaune), `badge--asso` (crème). Le texte `alt` décrit l'affiche pour les personnes malvoyantes : il est obligatoire.
-
-## Annoncer le prochain événement
-
-Dans `index.html`, cherche `PROCHAIN ÉVÉNEMENT`. Remplace tout le bloc `<article class="card stack next"> … </article>` par celui-ci, complété :
-
-```html
-<article class="card stack next" aria-labelledby="next-title">
-  <p class="next__label">Prochain événement</p>
-  <img class="event__img" src="assets/img/nom-affiche.jpg" alt="Affiche de …" width="760" height="950">
-  <h2 id="next-title" class="next__title">Nom de la soirée</h2>
-  <p class="mono muted">JJ/MM/AAAA · 23h · Lieu</p>
-  <a class="btn btn--cream" href="https://lien-de-la-billetterie" rel="noopener noreferrer">Réserver ma place</a>
-</article>
-```
-
-Une fois la soirée passée, ajoute-la dans les événements passés et remets ce bloc d'attente :
-
-```html
-<article class="card stack next" aria-labelledby="next-title">
-  <p class="next__label">Prochain événement</p>
-  <div class="ph ph--poster">bientôt annoncé</div>
-  <h2 id="next-title" class="next__title">La prochaine date arrive.</h2>
-  <p class="muted">Elle sera annoncée en premier sur nos réseaux.</p>
-  <a class="btn btn--cream" href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Suivre sur Instagram</a>
-</article>
-```
-
-## Vérifier en local avant de publier
-
-Dans le Terminal, depuis le dossier du site :
+Il faut Ruby (`brew install ruby`) puis Jekyll 3.10 :
 
 ```bash
-python3 -m http.server 8000
+gem install jekyll:3.10.0 jekyll-sitemap:1.4.0 kramdown-parser-gfm webrick
 ```
 
-Puis ouvre http://localhost:8000 dans ton navigateur. Ctrl+C arrête le serveur.
+```bash
+jekyll serve
+```
 
-## Publier
+Le site est alors sur http://localhost:4000. Pour lancer le contrôle SEO : `jekyll build && node outils/verifier-seo.mjs`.
+
+## Publier depuis l'ordinateur
+
+```bash
+git pull
+```
 
 ```bash
 git add -A
@@ -97,7 +81,7 @@ git commit -m "Ajoute la soirée du JJ/MM"
 git push
 ```
 
-Le site est mis à jour une à deux minutes plus tard. Si rien ne change, vide le cache du navigateur (Cmd+Maj+R).
+Commence toujours par `git pull` : l'admin crée lui aussi des commits.
 
 ## Règles à respecter
 

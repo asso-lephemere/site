@@ -1,0 +1,35 @@
+# Configuration du site (Jekyll, construit automatiquement par GitHub Pages)
+title: Altoria Studio
+legal_name: L'ÉPHÉMÈRE
+url: https://l-ephemere.eu
+baseurl: ""
+lang: fr
+timezone: Europe/Paris
+description: "Altoria Studio, c'est l'association L'ÉPHÉMÈRE : soirées étudiantes et événements à Strasbourg et en Alsace, ouverts à tous."
+
+collections:
+  evenements:
+    output: true
+    permalink: /evenements/:name/
+
+defaults:
+  - scope: { path: "", type: evenements }
+    values: { layout: evenement }
+  - scope: { path: "" }
+    values: { layout: default }
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - reference
+  - outils
+  - Gemfile
+  - Gemfile.lock
+  - .claude

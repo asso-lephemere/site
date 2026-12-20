@@ -1,0 +1,33 @@
+{%- assign g = site.data.general -%}
+<footer id="contact" class="footer">
+  <div class="wrap stack footer__in">
+    <div class="footer__cols">
+      <div class="stack footer__brand">
+        <img src="/assets/img/altoria-wordmark-creme.svg" alt="Altoria Studio" width="220" height="82" loading="lazy">
+        <p class="hand">des nuits qui marquent.</p>
+        <p>Altoria Studio est le nom d'usage de l'association L'ÉPHÉMÈRE, association de droit local (Alsace-Moselle) · {{ g.siege_ville }} ({{ g.siege_cp | slice: 0, 2 }})</p>
+      </div>
+      <div class="stack footer__col">
+        <h2>Le site</h2>
+        <a href="/qui-sommes-nous/">Qui sommes-nous</a>
+        <a href="/evenements/">Événements</a>
+        <a href="/partenaires/">Partenaires</a>
+        <a href="/nous-soutenir/">Nous soutenir</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/transparence/">Transparence</a>
+      </div>
+      <div class="stack footer__col">
+        <h2>Contact</h2>
+        <a href="mailto:{{ g.email }}">{{ g.email }}</a>
+        <h2 class="footer__sub">Réseaux</h2>
+        {%- for r in g.reseaux %}
+        <a href="{{ r.url }}" rel="noopener noreferrer">{{ r.nom }}</a>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {{ site.time | date: "%Y" }} Altoria Studio · L'ÉPHÉMÈRE</span>
+      <nav aria-label="Informations légales"><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="https://app.pagescms.org/asso-lephemere/site/main" rel="noopener noreferrer nofollow">Me connecter</a></nav>
+    </div>
+  </div>
+</footer>

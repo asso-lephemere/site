@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- assign quand = page.date | date: '%s' | plus: 0 -%}
+{%- assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," -%}
+{%- assign m = page.date | date: '%-m' | minus: 1 -%}{%- assign j = page.date | date: '%w' | plus: 0 -%}
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/evenements/">Événements</a> / <span>{{ page.title }}</span></nav>
+</div>
+<article class="wrap event-detail">
+  <div class="event-detail__media">
+    {%- if page.affiche %}
+    <img src="{{ page.affiche }}" alt="{{ page.affiche_alt | default: page.title | escape }}" width="760" height="950">
+    {%- else %}
+    <div class="ph event__img">affiche à venir</div>
+    {%- endif %}
+  </div>
+  <div class="stack event-detail__text">
+    <p class="kicker">{% if quand >= now %}Prochaine soirée{% else %}Soirée passée{% endif %}</p>
+    <h1 class="h2">{{ page.title }}</h1>
+    <dl class="facts">
+      <div><dt>Date</dt><dd>{{ jours[j] | capitalize }} {{ page.date | date: '%-d' }} {{ mois[m] }} {{ page.date | date: '%Y' }}{% assign h = page.heure | default: '' %}{% if h != '' %}, {{ h }}{% endif %}</dd></div>
+      <div><dt>Lieu</dt><dd>{{ page.lieu }}{% if page.adresse %}, {{ page.adresse }}{% endif %}, {{ page.ville | default: "Strasbourg" }}</dd></div>
+      {%- if page.avec %}<div><dt>Avec</dt><dd>{{ page.avec }}</dd></div>{% endif %}
+    </dl>
+    <div class="prose">{{ content }}</div>
+    {%- if quand >= now and page.billetterie %}
+    <p><a class="btn btn--orange" href="{{ page.billetterie }}" rel="noopener noreferrer">Réserver ma place</a></p>
+    {%- elsif quand < now %}
+    <p class="muted">Cette soirée est terminée. Pour ne pas rater la prochaine, suis-nous sur <a href="{{ site.data.general.reseaux[0].url }}" rel="noopener noreferrer">Instagram</a>.</p>
+    {%- endif %}
+    <p><a href="/evenements/">← Toutes les soirées</a></p>
+  </div>
+</article>

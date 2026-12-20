@@ -1,0 +1,27 @@
+---
+title: Transparence
+permalink: /transparence/
+description: "Documents publics de l'association L'ÉPHÉMÈRE (Altoria Studio) : identité légale et documents officiels publiés par le bureau."
+---
+{%- assign g = site.data.general -%}
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <span>Transparence</span></nav>
+  <p class="kicker">L'ÉPHÉMÈRE · documents publics</p>
+  <h1 class="h2">Transparence</h1>
+  <p class="lead">L'association publie ici les documents qu'elle choisit de rendre publics.</p>
+</div>
+<div class="wrap page-body prose">
+  <h2>Documents</h2>
+  {%- assign docs = site.data.documents | sort: "date" | reverse -%}
+  {%- if docs.size > 0 %}
+  <ul class="docs" role="list">
+    {%- for d in docs %}
+    <li><a href="{{ d.fichier }}">{{ d.titre }}</a>{% if d.date %} <span class="mono muted">· {{ d.date | date: '%d/%m/%Y' }}</span>{% endif %}{% if d.description %}<br><span class="muted">{{ d.description }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="muted">Aucun document publié pour l'instant.</p>
+  {%- endif %}
+  <h2>Identité de l'association</h2>
+  <p>L'ÉPHÉMÈRE (nom d'usage : Altoria Studio), association de droit local d'Alsace-Moselle, inscrite au registre des associations du {{ g.registre }} sous le n° {{ g.amalia }}. SIREN {{ g.siren }}. Siège à {{ g.siege_ville }} ({{ g.siege_cp }}).</p>
+</div>

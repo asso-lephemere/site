@@ -1,0 +1,15 @@
+{%- assign e = include.e -%}
+<article class="card event">
+  <a class="event__link" href="{{ e.url }}">
+    {%- if e.affiche %}
+    <img class="event__img" src="{{ e.affiche }}" alt="{{ e.affiche_alt | default: e.title | escape }}" width="760" height="950" loading="lazy">
+    {%- else %}
+    <div class="ph event__img" aria-hidden="true">affiche à venir</div>
+    {%- endif %}
+    <div class="stack event__body">
+      <span class="badge badge--{{ e.badge | default: 'soiree' }}">{% case e.badge %}{% when 'solidaire' %}Solidaire{% when 'asso' %}Vie de l'asso{% else %}Soirée{% endcase %}</span>
+      <h3>{{ e.title }}</h3>
+      <p class="mono"><time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: '%d/%m/%Y' }}</time> · {{ e.lieu }}</p>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,17 @@
+---
+title: Questions fréquentes
+permalink: /faq/
+faq: true
+description: "Altoria Studio et L'ÉPHÉMÈRE, c'est quoi ? Soirées étudiantes à Strasbourg, réservation, partenariat, adhésion, dons : toutes les réponses."
+---
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <span>FAQ</span></nav>
+  <p class="kicker">Altoria Studio · L'ÉPHÉMÈRE</p>
+  <h1 class="h2">Questions fréquentes</h1>
+</div>
+<div class="wrap page-body faq">
+  {%- for q in site.data.faq %}
+  <details{% if forloop.first %} open{% endif %}><summary>{{ q.question }}</summary><p>{{ q.reponse }}</p></details>
+  {%- endfor %}
+  <p class="muted">Une autre question ? Écris-nous à <a href="mailto:{{ site.data.general.email }}">{{ site.data.general.email }}</a>.</p>
+</div>

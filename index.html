@@ -1,210 +1,122 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Altoria Studio | Soirées et événements à Strasbourg</title>
-<meta name="description" content="Altoria Studio organise des soirées et des événements conviviaux à Strasbourg, avec une dimension solidaire. Une organisation de l'association L'ÉPHÉMÈRE.">
-<link rel="canonical" href="https://l-ephemere.eu/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Altoria Studio | Des nuits qui marquent">
-<meta property="og:description" content="Soirées et événements à Strasbourg. Une organisation de l'association L'ÉPHÉMÈRE.">
-<meta property="og:url" content="https://l-ephemere.eu/">
-<!-- [OG-IMAGE 1200×630 À FOURNIR] : ajouter <meta property="og:image" content="https://l-ephemere.eu/assets/img/og-image.png"> -->
-<meta name="theme-color" content="#120E0C">
-<link rel="icon" href="assets/img/altoria-monogram.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/inter-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/permanent-marker-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js"></script>
-</head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+---
+title: Accueil
+description: "Altoria Studio, c'est l'association L'ÉPHÉMÈRE : soirées étudiantes et événements à Strasbourg et en Alsace, ouverts à tous, avec des lieux et des BDE."
+---
+{%- assign a = site.data.accueil -%}
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- assign tous = site.evenements | sort: "date" -%}
+{%- assign prochain = nil -%}
+{%- for e in tous -%}{%- assign t = e.date | date: '%s' | plus: 0 -%}{%- if t >= now and prochain == nil -%}{%- assign prochain = e -%}{%- endif -%}{%- endfor -%}
+{%- assign passes = tous | reverse -%}
 
-<header class="header">
-  <div class="wrap header__in">
-    <a class="brand" href="#accueil"><img src="assets/img/altoria-logo-horizontal.svg" alt="Altoria Studio, accueil" width="193" height="54"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      Menu
-    </button>
-    <nav id="nav" class="nav" aria-label="Navigation principale">
-      <a href="#asso">L'asso</a>
-      <a href="#evenements">Événements</a>
-      <a href="#partenaires">Partenaires</a>
-      <a href="#equipe">L'équipe</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn--orange" href="#adherer">Nous soutenir</a>
-    </nav>
-  </div>
-</header>
-
-<main id="contenu">
-
-<!-- ============ HERO ============ -->
-<div id="accueil" class="hero-sec">
+<div class="hero-sec">
   <span class="pill" aria-hidden="true"></span>
   <section class="wrap hero" aria-labelledby="titre">
     <div class="stack hero__main">
-      <p class="kicker">Soirées &amp; événements · Alsace</p>
-      <h1 id="titre" class="h1">Des moments qui ne durent qu'un soir.<br>Un impact qui reste.</h1>
-      <p class="hand tagline">des nuits qui marquent.</p>
-      <p class="lead">Altoria Studio conçoit, organise et promeut des événements ouverts à tous, notamment aux étudiants, pour favoriser la convivialité, la créativité et le lien social : soirées, rencontres et animations, principalement en Alsace. Une organisation de l'association L'ÉPHÉMÈRE.</p>
+      <p class="kicker">{{ a.surtitre }}</p>
+      <h1 id="titre" class="h1">{{ a.titre }}</h1>
+      <p class="hand tagline">{{ a.accroche }}</p>
+      <p class="lead">{{ a.presentation }}</p>
       <div class="actions">
-        <a class="btn btn--orange" href="#evenements">Voir les événements</a>
-        <a class="btn btn--ghost" href="#partenaires">Devenir partenaire</a>
+        <a class="btn btn--orange" href="/evenements/">Voir les soirées</a>
+        <a class="btn btn--ghost" href="/partenaires/">Organiser une soirée avec nous</a>
       </div>
     </div>
 
-    <!-- PROCHAIN ÉVÉNEMENT : quand une date est annoncée, remplacer ce bloc par la carte complète
-         (affiche, nom, date, heure, lieu, bouton de réservation). Modèles prêts à copier dans README.md. -->
+    {%- if prochain %}
     <article class="card stack next" aria-labelledby="next-title">
-      <p class="next__label">Prochain événement</p>
-      <div class="ph ph--poster">bientôt annoncé</div>
-      <h2 id="next-title" class="next__title">La prochaine date arrive.</h2>
-      <p class="muted">Elle sera annoncée en premier sur nos réseaux.</p>
-      <a class="btn btn--cream" href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Suivre sur Instagram</a>
+      <p class="next__label">Prochaine soirée</p>
+      {%- if prochain.affiche %}<img class="next__img" src="{{ prochain.affiche }}" alt="{{ prochain.affiche_alt | escape }}" width="760" height="950">{% endif %}
+      <h2 id="next-title" class="next__title">{{ prochain.title }}</h2>
+      <p class="mono muted">{{ prochain.date | date: '%d/%m/%Y' }}{% assign h = prochain.heure | default: '' %}{% if h != '' %} · {{ h }}{% endif %} · {{ prochain.lieu }}</p>
+      <a class="btn btn--cream" href="{{ prochain.url }}">Voir la soirée</a>
     </article>
+    {%- else %}
+    <article class="card stack next" aria-labelledby="next-title">
+      <p class="next__label">Prochaine soirée</p>
+      <div class="ph ph--poster">bientôt annoncée</div>
+      <h2 id="next-title" class="next__title">La prochaine date arrive.</h2>
+      <p class="muted">Elle sera annoncée en premier sur notre Instagram.</p>
+      <a class="btn btn--cream" href="{{ site.data.general.reseaux[0].url }}" rel="noopener noreferrer">Suivre @altoria_events</a>
+    </article>
+    {%- endif %}
   </section>
 </div>
 
-<!-- ============ L'ASSO ============ -->
-<section id="asso" class="alt" aria-labelledby="asso-title">
+<section class="alt" aria-labelledby="qui-title">
   <div class="wrap section stack values-sec">
     <div class="stack intro">
-      <h2 id="asso-title" class="h2">L'ÉPHÉMÈRE, c'était le début. <span class="hand">Altoria Studio, c'est la suite.</span></h2>
-      <p class="muted">Même équipe, même énergie, nouveau nom. Une soirée ne dure que quelques heures. Ce qu'on y crée, des rencontres, des souvenirs, de l'argent pour une cause, dure bien plus longtemps.</p>
+      <h2 id="qui-title" class="h2">L'ÉPHÉMÈRE et Altoria Studio <span class="hand">c'est la même asso.</span></h2>
+      <p class="muted">L'ÉPHÉMÈRE, c'était le début. Altoria Studio, c'est la suite : même équipe, même énergie, nouveau nom pour nos soirées.</p>
     </div>
     <div class="grid grid--values">
       <div class="card stack value">
-        <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2.5 1.2-4.4 3-5 1.8.6 3 2.5 3 5"/></svg></span>
-        <h3>Convivialité</h3>
-        <p>Des formats pensés pour se rencontrer, entre étudiants et au-delà.</p>
-      </div>
-      <div class="card stack value">
-        <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
-        <h3>Solidarité</h3>
-        <p>Des événements solidaires, en lien avec des associations locales.</p>
+        <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
+        <h3>L'ÉPHÉMÈRE, l'association</h3>
+        <p>Association de droit local d'Alsace-Moselle, à but non lucratif, inscrite au registre du tribunal de Haguenau. C'est elle qui signe les contrats et tient les comptes.</p>
       </div>
       <div class="card stack value">
         <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
-        <h3>Engagement</h3>
-        <p>Un projet porté par des étudiants, géré avec le sérieux d'une vraie organisation.</p>
+        <h3>Altoria Studio, nos soirées</h3>
+        <p>Le nom de nos événements et de nos réseaux. Chaque soirée a son univers et son nom, comme Crazy Jungle ou la Student Party Latin Vibes.</p>
+      </div>
+      <div class="card stack value">
+        <span class="value__icon"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2.5 1.2-4.4 3-5 1.8.6 3 2.5 3 5"/></svg></span>
+        <h3>Une équipe étudiante</h3>
+        <p>Un bureau de bénévoles qui monte chaque soirée de A à Z, avec des bars, des salles, des BDE et des écoles partenaires.</p>
       </div>
     </div>
+    <p><a href="/qui-sommes-nous/">Notre histoire et l'équipe →</a></p>
   </div>
 </section>
 
-<!-- ============ ÉVÉNEMENTS ============
-     Pour modifier un événement : changer le badge, le nom, la date et le lieu dans un bloc <article>.
-     Pour ajouter un événement : copier un bloc <article> … </article> entier et le coller à la suite.
-     Pour une photo : remplacer <div class="ph">[PHOTO]</div> par
-       <img class="event__img" src="assets/img/nom-photo.jpg" alt="Description de la photo" width="760" height="950" loading="lazy">
-     (image au format 4:5, 760 × 950 px conseillé)
-     Badges : <span class="badge badge--soiree">Soirée</span>, badge--solidaire, badge--asso.
--->
-<section id="evenements" class="wrap section stack events" aria-labelledby="events-title">
+<section class="wrap section stack events" aria-labelledby="events-title">
   <div class="section-head">
-    <h2 id="events-title" class="h2">Événements <span class="hand">un soir, un univers.</span></h2>
-    <a href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Tout l'agenda sur Instagram</a>
+    <h2 id="events-title" class="h2">Nos soirées <span class="hand">un soir, un univers.</span></h2>
+    <a href="/evenements/">Toutes les soirées →</a>
   </div>
   <div class="grid grid--events">
-
-    <article class="card event">
-      <img class="event__img" src="assets/img/crazy-jungle.jpg" alt="Affiche de la soirée Crazy Jungle, jeudi 12 mars au Café des Anges, à partir de 23 h" width="760" height="950" loading="lazy">
-      <div class="stack event__body">
-        <span class="badge badge--soiree">Soirée</span>
-        <h3>Crazy Jungle</h3>
-        <p class="mono">12/03/2026 · Café des Anges</p>
-      </div>
-    </article>
-
-    <article class="card event">
-      <img class="event__img" src="assets/img/student-party.jpg" alt="Affiche de la Student Party Latin Vibes, jeudi 16 avril, avec l'Amicale IUT LPS" width="760" height="950" loading="lazy">
-      <div class="stack event__body">
-        <span class="badge badge--soiree">Soirée</span>
-        <h3>Student Party · Latin Vibes</h3>
-        <p class="mono">16/04/2026 · Reserve 1862</p>
-      </div>
-    </article>
-
+    {%- for e in passes limit: 3 %}
+    {% include carte-evenement.html e=e %}
+    {%- endfor %}
   </div>
 </section>
 
-<!-- ============ PARTENAIRES ============ -->
-<section id="partenaires" class="alt" aria-labelledby="partners-title">
+<section class="alt" aria-labelledby="partners-title">
   <div class="wrap section partners">
     <div class="stack partners__text">
-      <h2 id="partners-title" class="h2">Ils nous font confiance</h2>
-      <p class="muted">Commerces, entreprises et acteurs strasbourgeois : soutenir Altoria Studio, c'est gagner en visibilité auprès d'un public étudiant, tout en finançant des actions utiles.</p>
-      <!-- Dossier partenaire : quand le PDF existe, le déposer dans assets/ et remplacer ce lien par href="assets/dossier-partenaire.pdf" download -->
-      <a class="btn btn--orange" href="mailto:contact@l-ephemere.eu?subject=Dossier%20partenaire">Demander le dossier partenaire</a>
+      <h2 id="partners-title" class="h2">Vous avez un lieu ? <span class="hand">on fait la soirée.</span></h2>
+      <p class="muted">Bars, salles, BDE et écoles de Strasbourg : on organise des soirées avec vous, pour un public étudiant. Un soir creux qui se remplit, de la visibilité, et un partenariat suivi plutôt qu'un coup ponctuel.</p>
+      <a class="btn btn--orange" href="/partenaires/">Devenir partenaire</a>
     </div>
-    <ul class="logos" aria-label="Partenaires">
-      <li class="is-signed">Café des Anges</li>
-      <li class="is-free"><a href="mailto:contact@l-ephemere.eu?subject=Devenir%20partenaire">votre logo ici</a></li>
+    <ul class="logos" aria-label="Ils nous ont accueillis">
+      {%- for p in site.data.partenaires %}
+      <li class="is-signed">{% if p.logo != "" %}<img src="{{ p.logo }}" alt="{{ p.nom }}" loading="lazy">{% else %}{{ p.nom }}{% endif %}</li>
+      {%- endfor %}
     </ul>
   </div>
 </section>
 
-<!-- ============ ADHÉRER ============ -->
-<section id="adherer" class="wrap section" aria-labelledby="join-title">
+<section class="wrap section" aria-labelledby="join-title">
   <div class="join">
     <div class="stack join__text">
       <h2 id="join-title">Rejoins l'aventure</h2>
-      <p>Deviens bénévole, ou soutiens le fonctionnement de l'asso par un don.</p>
+      <p>Deviens bénévole sur nos soirées, ou soutiens le fonctionnement de l'asso par un don.</p>
       <p class="hand">et parraine ton pote !</p>
     </div>
     <div class="stack join__actions">
-      <a class="btn btn--night" href="https://l-ephemere.s2.yapla.com/fr/campaign-17940" rel="noopener noreferrer">Faire un don</a>
-      <a class="btn btn--line" href="mailto:contact@l-ephemere.eu?subject=Devenir%20b%C3%A9n%C3%A9vole">Devenir bénévole</a>
+      <a class="btn btn--night" href="/nous-soutenir/">Nous soutenir</a>
+      <a class="btn btn--line" href="mailto:{{ site.data.general.email }}?subject=Devenir%20b%C3%A9n%C3%A9vole">Devenir bénévole</a>
     </div>
-    <p class="join__note">Don sans contrepartie, versé à l'association via Yapla. L'ÉPHÉMÈRE est une association de droit local : le don n'ouvre pas droit à réduction d'impôt et aucun reçu fiscal n'est délivré.</p>
   </div>
 </section>
 
-<!-- ============ ÉQUIPE ============
-     Photos : à ajouter uniquement avec l'accord écrit de chaque membre (RGPD). -->
-<section id="equipe" class="wrap stack team-sec" aria-labelledby="team-title">
-  <h2 id="team-title" class="h2">L'équipe</h2>
-  <ul class="grid grid--team" role="list">
-    <li class="card member"><span class="member__avatar" aria-hidden="true">C</span><div><p class="member__name">Clément</p><p class="member__role">Président</p></div></li>
-    <li class="card member"><span class="member__avatar" aria-hidden="true">L</span><div><p class="member__name">Lorenzo</p><p class="member__role">Vice-président</p></div></li>
-    <li class="card member"><span class="member__avatar" aria-hidden="true">Q</span><div><p class="member__name">Quentin</p><p class="member__role">Secrétaire</p></div></li>
-    <li class="card member"><span class="member__avatar" aria-hidden="true">C</span><div><p class="member__name">Célestin</p><p class="member__role">Trésorier</p></div></li>
-  </ul>
-</section>
-
-</main>
-
-<footer id="contact" class="footer">
-  <div class="wrap stack footer__in">
-    <div class="footer__cols">
-      <div class="stack footer__brand">
-        <img src="assets/img/altoria-wordmark-creme.svg" alt="Altoria Studio" width="220" height="82">
-        <p class="hand">des nuits qui marquent.</p>
-        <p>Une organisation de l'association L'ÉPHÉMÈRE<br>Association de droit local (Alsace) · Kaltenhouse (67)</p>
-      </div>
-      <div class="stack footer__col">
-        <h2>Contact</h2>
-        <a href="mailto:contact@l-ephemere.eu">contact@l-ephemere.eu</a>
-      </div>
-      <div class="stack footer__col">
-        <h2>Réseaux</h2>
-        <a href="https://www.instagram.com/altoria_events/" rel="noopener noreferrer">Instagram</a>
-        <a href="https://www.tiktok.com/@altoria_events" rel="noopener noreferrer">TikTok</a>
-        <a href="https://www.facebook.com/profile.php?id=61596294458980" rel="noopener noreferrer">Facebook</a>
-        <a href="https://www.linkedin.com/company/altoria-studio" rel="noopener noreferrer">LinkedIn</a>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© <span id="year">2026</span> Altoria Studio · L'ÉPHÉMÈRE</span>
-      <nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav>
-    </div>
+<section class="wrap section stack faq-sec" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="h2">Questions fréquentes</h2>
+  <div class="faq">
+    {%- for q in site.data.faq limit: 4 %}
+    <details><summary>{{ q.question }}</summary><p>{{ q.reponse }}</p></details>
+    {%- endfor %}
   </div>
-</footer>
-</body>
-</html>
+  <p><a href="/faq/">Toutes les questions →</a></p>
+</section>
